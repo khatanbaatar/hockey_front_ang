@@ -1,0 +1,84 @@
+<header class="bg-white shadow-lg sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-16">
+      <!-- Logo -->
+      <div class="flex-shrink-0">
+        <a routerLink="/" class="flex items-center space-x-2">
+          <div class="w-10 h-10 bg-primary-600 rounded-lg flex items-center justify-center">
+            <span class="text-white font-bold text-lg">MHF</span>
+          </div>
+          <div class="hidden sm:block">
+            <h1 class="text-xl font-bold text-gray-900">Монголын Хоккейн Холбоо</h1>
+            <p class="text-sm text-gray-600">Mongolian Hockey Federation</p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex space-x-8">
+        <ng-container *ngFor="let item of menuItems">
+          <div class="relative group">
+            <a 
+              [routerLink]="item.route" 
+              class="text-gray-700 hover:text-primary-600 px-3 py-2 text-sm font-medium transition-colors duration-200 flex items-center space-x-1"
+              [class.text-primary-600]="item.isActive">
+              <i *ngIf="item.icon" class="fas fa-{{item.icon}}"></i>
+              <span>{{ item.name }}</span>
+              <i *ngIf="item.children" class="fas fa-chevron-down text-xs"></i>
+            </a>
+            
+            <!-- Dropdown Menu -->
+            <div *ngIf="item.children" class="absolute left-0 mt-2 w-64 bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+              <div class="py-1">
+                <a 
+                  *ngFor="let child of item.children"
+                  [routerLink]="child.route"
+                  class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100 hover:text-primary-600 transition-colors duration-150">
+                  {{ child.name }}
+                </a>
+              </div>
+            </div>
+          </div>
+        </ng-container>
+      </nav>
+
+      <!-- Mobile menu button -->
+      <div class="lg:hidden">
+        <button
+          type="button"
+          (click)="toggleMobileMenu()"
+          class="bg-white p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary-500"
+          aria-expanded="false">
+          <span class="sr-only">Open main menu</span>
+          <i class="fas fa-bars" *ngIf="!isMobileMenuOpen"></i>
+          <i class="fas fa-times" *ngIf="isMobileMenuOpen"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <div class="lg:hidden" [class.hidden]="!isMobileMenuOpen">
+      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-gray-50 rounded-lg mt-2">
+        <ng-container *ngFor="let item of menuItems">
+          <div>
+            <a 
+              [routerLink]="item.route"
+              (click)="closeMobileMenu()"
+              class="text-gray-700 hover:text-primary-600 block px-3 py-2 text-base font-medium">
+              {{ item.name }}
+            </a>
+            <div *ngIf="item.children" class="ml-4 space-y-1">
+              <a 
+                *ngFor="let child of item.children"
+                [routerLink]="child.route"
+                (click)="closeMobileMenu()"
+                class="text-gray-600 hover:text-primary-600 block px-3 py-2 text-sm">
+                {{ child.name }}
+              </a>
+            </div>
+          </div>
+        </ng-container>
+      </div>
+    </div>
+  </div>
+</header>

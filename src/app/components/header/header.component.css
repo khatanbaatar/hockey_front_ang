@@ -1,0 +1,17 @@
+/* Custom styles for header component */
+.group:hover .group-hover\:opacity-100 {
+  opacity: 1;
+}
+
+.group:hover .group-hover\:visible {
+  visibility: visible;
+}
+
+/* Smooth transitions for dropdown */
+.group-hover\:opacity-100 {
+  transition: opacity 0.2s ease-in-out;
+}
+
+.group-hover\:visible {
+  transition: visibility 0.2s ease-in-out;
+}

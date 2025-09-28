@@ -1,0 +1,102 @@
+<!-- Page Header -->
+<section class="bg-gradient-to-r from-primary-600 to-primary-800 text-white py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center">
+      <h1 class="text-4xl md:text-5xl font-bold mb-4">Багууд</h1>
+      <p class="text-xl text-primary-100">Teams</p>
+    </div>
+  </div>
+</section>
+
+<!-- Teams Grid -->
+<section class="py-16 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-gray-900 mb-4">Холбооны багууд</h2>
+      <p class="text-lg text-gray-600">Монголын хоккейн холбоонд бүртгэлтэй багууд</p>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div *ngFor="let team of teams" class="bg-white rounded-lg shadow-lg overflow-hidden hover:shadow-xl transition-shadow duration-300">
+        <div class="h-48 bg-gradient-to-r from-primary-400 to-primary-600 flex items-center justify-center">
+          <div class="text-center text-white">
+            <div class="w-20 h-20 bg-white bg-opacity-20 rounded-full flex items-center justify-center mx-auto mb-4">
+              <i class="fas fa-hockey-puck text-3xl"></i>
+            </div>
+            <h3 class="text-xl font-bold">{{ team.name }}</h3>
+            <p class="text-primary-100">{{ team.nameEn }}</p>
+          </div>
+        </div>
+        
+        <div class="p-6">
+          <div class="space-y-3">
+            <div class="flex items-center space-x-2">
+              <i class="fas fa-map-marker-alt text-gray-400"></i>
+              <span class="text-gray-600">{{ team.city }}</span>
+            </div>
+            
+            <div class="flex items-center space-x-2">
+              <i class="fas fa-calendar text-gray-400"></i>
+              <span class="text-gray-600">{{ team.founded}} онд байгуулагдсан</span>
+            </div>
+            
+            <div class="flex items-center space-x-2">
+              <i class="fas fa-users text-gray-400"></i>
+              <span class="text-gray-600">{{ team.players }} тамирчин</span>
+            </div>
+            
+            <div class="flex items-center space-x-2">
+              <i class="fas fa-user-tie text-gray-400"></i>
+              <span class="text-gray-600">Дасгалжуулагч: {{ team.coach }}</span>
+            </div>
+          </div>
+          
+          <div *ngIf="team.achievements.length > 0" class="mt-4">
+            <h4 class="font-semibold text-gray-900 mb-2">Амжилт</h4>
+            <ul class="space-y-1">
+              <li *ngFor="let achievement of team.achievements" class="text-sm text-gray-600 flex items-center">
+                <i class="fas fa-trophy text-yellow-500 mr-2"></i>
+                {{ achievement }}
+              </li>
+            </ul>
+          </div>
+          
+          <div class="mt-6">
+            <button class="w-full bg-primary-600 text-white py-2 px-4 rounded-lg hover:bg-primary-700 transition-colors duration-200">
+              Дэлгэрэнгүй мэдээлэл
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Statistics -->
+<section class="py-16 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl font-bold text-gray-900 mb-4">Тоон үзүүлэлт</h2>
+      <p class="text-lg text-gray-600">Багуудын статистик мэдээлэл</p>
+    </div>
+    
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+      <div class="text-center">
+        <div class="text-4xl font-bold text-primary-600 mb-2">{{ totalTeams }}</div>
+        <div class="text-gray-600">Нийт багууд</div>
+      </div>
+      <div class="text-center">
+        <div class="text-4xl font-bold text-primary-600 mb-2">{{ totalPlayers }}</div>
+        <div class="text-gray-600">Нийт тамирчид</div>
+      </div>
+      <div class="text-center">
+        <div class="text-4xl font-bold text-primary-600 mb-2">{{ successfulTeams }}</div>
+        <div class="text-gray-600">Амжилттай багууд</div>
+      </div>
+      <div class="text-center">
+        <div class="text-4xl font-bold text-primary-600 mb-2">{{ totalCities }}</div>
+        <div class="text-gray-600">Хот</div>
+      </div>
+    </div>
+  </div>
+</section>
